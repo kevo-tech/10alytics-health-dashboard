@@ -281,11 +281,43 @@ def status_color(value: str) -> str:
     }.get(value, "")
 
 
+def gradient_styles(
+    values: pd.Series, low_color: str, high_color: str
+) -> pd.Series:
+    numeric = pd.to_numeric(values, errors="coerce")
+    finite = numeric[np.isfinite(numeric)]
+    if finite.empty:
+        return pd.Series("", index=values.index)
+
+    low_rgb = np.array([int(low_color[index:index + 2], 16) for index in (1, 3, 5)])
+    high_rgb = np.array(
+        [int(high_color[index:index + 2], 16) for index in (1, 3, 5)]
+    )
+    minimum = float(finite.min())
+    span = float(finite.max()) - minimum
+    styles = []
+    for value in numeric:
+        if not np.isfinite(value):
+            styles.append("")
+            continue
+        ratio = 0.5 if span == 0 else (float(value) - minimum) / span
+        rgb = np.rint(low_rgb + ratio * (high_rgb - low_rgb)).astype(int)
+        color = "#" + "".join(f"{channel:02X}" for channel in rgb)
+        styles.append(f"background-color: {color}; color: #1B1F23")
+    return pd.Series(styles, index=values.index)
+
+
 def style_scorecard(frame: pd.DataFrame):
     return (
         frame.style
-        .background_gradient(cmap="YlOrRd", subset=["Current strain (CSI)", "Peak strain (CSI)"])
-        .background_gradient(cmap="RdYlGn", subset=["DEA efficiency score"])
+        .apply(
+            lambda values: gradient_styles(values, "#D6EAF3", "#F4C9A8"),
+            subset=["Current strain (CSI)", "Peak strain (CSI)"],
+        )
+        .apply(
+            lambda values: gradient_styles(values, "#F4C9A8", "#A9D2E3"),
+            subset=["DEA efficiency score"],
+        )
         .map(status_color, subset=["Recovery status"])
         .format(
             {
