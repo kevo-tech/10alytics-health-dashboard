@@ -50,6 +50,17 @@ st.markdown("""
         color: #FFFFFF !important;
     }
 
+    [data-testid="stMultiSelectTagsContainer"] [data-tag] {
+        background-color: #F2F2F2 !important;
+        border: 1px solid #D0D0D0 !important;
+        color: #111111 !important;
+    }
+
+    [data-testid="stMultiSelectTagsContainer"] [data-tag] span,
+    [data-testid="stMultiSelectTagsContainer"] [data-tag] button {
+        color: #111111 !important;
+    }
+
     h1, h2, h3 {
         color: #111111 !important;
         font-family: 'Helvetica Neue', Arial, sans-serif;
