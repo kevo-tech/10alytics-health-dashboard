@@ -10,12 +10,16 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Place a prepared `merged_master_health_performance.csv` in the project root, then run:
+## Run locally
 
 ```powershell
 streamlit run app.py
 ```
 
-The dataset is intentionally not included in this repository. The dashboard expects
-these columns: `system_name`, `year_quarter`, `CSI`, `dea_efficiency`,
-`excess_mortality_per_100k`, `health_spend_per_capita_usd`, and `vacancy_rate_pct`.
+## Data
+
+The repository includes the source CSVs and the generated `merged_master_health_performance.csv` used by the dashboard. The app reads the merged file from the repository root. These datasets are publicly accessible because this repository is public.
+
+## Deploy
+
+On Streamlit Community Cloud, select this repository, the `main` branch, and `app.py` as the app entry point.
