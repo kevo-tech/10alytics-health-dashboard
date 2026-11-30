@@ -12,28 +12,35 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Inject Custom CSS for a Medical/Clinical Theme (Teal, Slate, Coral accents)
+# Use a white canvas throughout the dashboard.
 st.markdown("""
 <style>
-    /* Overall body styling */
-    .reportview-container {
-        background: #F4F6F7;
+    :root {
+        color-scheme: light;
     }
-    /* Sidebar styling */
-    .sidebar .sidebar-content {
-        background-image: linear-gradient(180deg, #1A3636, #40534C);
-        color: white;
+
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    [data-testid="stSidebar"],
+    [data-testid="stSidebar"] > div,
+    [data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDataFrame"],
+    [data-testid="stAlert"] {
+        background-color: #FFFFFF !important;
+        color: #111111 !important;
     }
-    /* Headers */
+
     h1, h2, h3 {
-        color: #0F4C5C !important;
+        color: #111111 !important;
         font-family: 'Helvetica Neue', Arial, sans-serif;
         font-weight: 700;
     }
-    /* Custom clinical alert card style */
+
     .metric-card {
-        background-color: #ffffff;
-        border-left: 5px solid #0F4C5C;
+        background-color: #FFFFFF;
+        border: 1px solid #E5E5E5;
         padding: 15px;
         border-radius: 8px;
         box-shadow: 0 4px 6px rgba(0,0,0,0.05);
@@ -51,7 +58,7 @@ try:
     
     st.title("🏥 Healthcare Systems Pandemic Performance & Recovery Monitor (2018-2024)")
     st.markdown("""
-    <div style='background-color: #E2ECE9; padding: 15px; border-radius: 5px; border-left: 4px solid #0F4C5C; margin-bottom: 25px;'>
+    <div style='background-color: #FFFFFF; color: #111111; padding: 15px; border-radius: 5px; border: 1px solid #FFFFFF; margin-bottom: 25px;'>
         <strong>Clinical Analytics Portal:</strong> Evaluating capacity absorption, efficiency trajectories, and excess mortality drivers 
         across 32 health systems utilizing peer-benchmarked quarterly Data Envelopment Analysis (DEA).
     </div>
@@ -79,22 +86,22 @@ try:
         with kpi1:
             st.markdown(f"""<div class='metric-card'>
                 <span style='color: #666; font-size: 0.9em; font-weight: bold;'>Avg Capacity Strain (CSI)</span><br>
-                <span style='font-size: 1.8em; color: #E36414; font-weight: bold;'>{latest_df['CSI'].mean():.2f}</span>
+                <span style='font-size: 1.8em; color: #111111; font-weight: bold;'>{latest_df['CSI'].mean():.2f}</span>
             </div>""", unsafe_allow_html=True)
         with kpi2:
             st.markdown(f"""<div class='metric-card'>
                 <span style='color: #666; font-size: 0.9em; font-weight: bold;'>Avg DEA Efficiency</span><br>
-                <span style='font-size: 1.8em; color: #0F4C5C; font-weight: bold;'>{latest_df['dea_efficiency'].mean()*100:.1f}%</span>
+                <span style='font-size: 1.8em; color: #111111; font-weight: bold;'>{latest_df['dea_efficiency'].mean()*100:.1f}%</span>
             </div>""", unsafe_allow_html=True)
         with kpi3:
             st.markdown(f"""<div class='metric-card'>
                 <span style='color: #666; font-size: 0.9em; font-weight: bold;'>Avg Excess Mortality (per 100k)</span><br>
-                <span style='font-size: 1.8em; color: #9A031E; font-weight: bold;'>{latest_df['excess_mortality_per_100k'].mean():.2f}</span>
+                <span style='font-size: 1.8em; color: #111111; font-weight: bold;'>{latest_df['excess_mortality_per_100k'].mean():.2f}</span>
             </div>""", unsafe_allow_html=True)
         with kpi4:
             st.markdown(f"""<div class='metric-card'>
                 <span style='color: #666; font-size: 0.9em; font-weight: bold;'>Avg Nursing Vacancy Rate</span><br>
-                <span style='font-size: 1.8em; color: #5F0F40; font-weight: bold;'>{latest_df['vacancy_rate_pct'].mean():.1f}%</span>
+                <span style='font-size: 1.8em; color: #111111; font-weight: bold;'>{latest_df['vacancy_rate_pct'].mean():.1f}%</span>
             </div>""", unsafe_allow_html=True)
         
         st.write("")
@@ -122,7 +129,14 @@ try:
                 labels={'year_quarter': 'Quarter', 'CSI': 'Capacity Strain Score'},
                 color_discrete_sequence=color_palette
             )
-            fig_csi.update_layout(height=550, margin=dict(l=20, r=20, t=50, b=20), legend=dict(orientation="h", y=-0.15))
+            fig_csi.update_layout(
+                height=550,
+                margin=dict(l=20, r=20, t=50, b=20),
+                legend=dict(orientation="h", y=-0.15),
+                paper_bgcolor="#FFFFFF",
+                plot_bgcolor="#FFFFFF",
+                font_color="#111111"
+            )
             st.plotly_chart(fig_csi, use_container_width=True, config=high_res_config)
             
         with col2:
@@ -132,7 +146,14 @@ try:
                 labels={'year_quarter': 'Quarter', 'dea_efficiency': 'Technical Efficiency Score'},
                 color_discrete_sequence=color_palette
             )
-            fig_dea.update_layout(height=550, margin=dict(l=20, r=20, t=50, b=20), legend=dict(orientation="h", y=-0.15))
+            fig_dea.update_layout(
+                height=550,
+                margin=dict(l=20, r=20, t=50, b=20),
+                legend=dict(orientation="h", y=-0.15),
+                paper_bgcolor="#FFFFFF",
+                plot_bgcolor="#FFFFFF",
+                font_color="#111111"
+            )
             st.plotly_chart(fig_dea, use_container_width=True, config=high_res_config)
 
         st.write("")
@@ -146,7 +167,13 @@ try:
             labels={'CSI': 'Capacity Strain Index', 'excess_mortality_per_100k': 'Excess Mortality per 100k'},
             color_discrete_sequence=color_palette
         )
-        fig_scatter.update_layout(height=650, margin=dict(l=20, r=20, t=50, b=20))
+        fig_scatter.update_layout(
+            height=650,
+            margin=dict(l=20, r=20, t=50, b=20),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+            font_color="#111111"
+        )
         st.plotly_chart(fig_scatter, use_container_width=True, config=high_res_config)
         
         # Row 4: Raw Data Inspector
