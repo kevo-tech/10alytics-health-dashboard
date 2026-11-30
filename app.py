@@ -32,6 +32,24 @@ st.markdown("""
         color: #111111 !important;
     }
 
+    div:has(> [role="listbox"]) {
+        background-color: #000000 !important;
+    }
+
+    [role="listbox"],
+    [role="listbox"] [role="option"],
+    [role="listbox"] [role="option"] * {
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+    }
+
+    [role="listbox"] [role="option"]:hover,
+    [role="listbox"] [role="option"][aria-selected="true"],
+    [role="listbox"] [role="option"][data-focused] {
+        background-color: #333333 !important;
+        color: #FFFFFF !important;
+    }
+
     h1, h2, h3 {
         color: #111111 !important;
         font-family: 'Helvetica Neue', Arial, sans-serif;
